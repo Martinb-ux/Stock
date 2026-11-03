@@ -48,3 +48,37 @@ export interface PriceAlert {
   condition: "above" | "below"
   createdAt: string
 }
+
+export interface CryptoAsset {
+  symbol: string
+  name: string
+  price: number
+  changePercent: number
+  marketCap: string
+  volume: string
+  supply: string
+}
+
+export interface ETF {
+  symbol: string
+  name: string
+  price: number
+  change: number
+  changePercent: number
+  volume: string
+  aum: string
+}
+
+export interface EconomicEvent {
+  date: string
+  time: string
+  event: string
+  impact: "high" | "medium" | "low"
+  forecast: string
+  previous: string
+}
+
+export interface SectorData {
+  name: string
+  change: number
+}
