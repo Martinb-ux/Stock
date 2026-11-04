@@ -75,3 +75,19 @@ export function useLocalStorage<T>(key: string, initial: T) {
 
   return [value, set] as const
 }
+
+export function useToggle(initial = false) {
+  const [value, setValue] = useState(initial)
+  const toggle = useCallback(() => setValue((v) => !v), [])
+  const setOn = useCallback(() => setValue(true), [])
+  const setOff = useCallback(() => setValue(false), [])
+  return { value, toggle, setOn, setOff }
+}
+
+export function useCounter(initial = 0, step = 1) {
+  const [count, setCount] = useState(initial)
+  const increment = useCallback(() => setCount((c) => c + step), [step])
+  const decrement = useCallback(() => setCount((c) => c - step), [step])
+  const reset = useCallback(() => setCount(initial), [initial])
+  return { count, increment, decrement, reset }
+}
