@@ -1,7 +1,7 @@
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import MarketTicker from "@/components/MarketTicker";
-import MarketTicker from "@/components/MarketTicker";
+import ScrollToTop from "@/components/ScrollToTop";
 
 const Layout = ({ children }: {children : React.ReactNode }) => {
     return (
@@ -12,6 +12,7 @@ const Layout = ({ children }: {children : React.ReactNode }) => {
                 {children}
             </div>
             <Footer />
+            <ScrollToTop />
         </main>
     )
 }
