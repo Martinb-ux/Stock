@@ -1,5 +1,6 @@
 import StockCard from "@/components/StockCard"
 import NewsCard from "@/components/NewsCard"
+import SectorPerformance from "@/components/SectorPerformance"
 import { TrendingUp, BarChart2, Activity, Newspaper } from "lucide-react"
 import type { NewsArticle } from "@/lib/types"
 
@@ -95,6 +96,9 @@ const Page = () => {
             ))}
           </div>
         </div>
+
+        {/* Sector Performance */}
+        <SectorPerformance />
 
         {/* News Section */}
         <div>
