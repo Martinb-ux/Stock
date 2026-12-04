@@ -96,6 +96,19 @@ const Page = () => {
           </div>
         </div>
 
+        {/* News Section */}
+        <div>
+          <div className="flex items-center gap-2 mb-5">
+            <Newspaper className="h-5 w-5 text-gray-400" />
+            <h2 className="text-lg font-semibold text-gray-300">Latest Market News</h2>
+          </div>
+          <div className="watchlist-news">
+            {LATEST_NEWS.map((article) => (
+              <NewsCard key={article.id} {...article} />
+            ))}
+          </div>
+        </div>
+
       </div>
     </div>
   )
