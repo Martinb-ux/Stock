@@ -1,5 +1,7 @@
 import StockCard from "@/components/StockCard"
-import { TrendingUp, BarChart2, Activity } from "lucide-react"
+import NewsCard from "@/components/NewsCard"
+import { TrendingUp, BarChart2, Activity, Newspaper } from "lucide-react"
+import type { NewsArticle } from "@/lib/types"
 
 const TRENDING_STOCKS = [
   { symbol: "AAPL", name: "Apple Inc.", price: 213.49, change: 2.31, changePercent: 1.09, volume: "54.2M" },
@@ -14,6 +16,36 @@ const MARKET_STATS = [
   { label: "S&P 500", value: "5,308.13", change: "+0.87%", positive: true },
   { label: "NASDAQ", value: "16,742.39", change: "+1.03%", positive: true },
   { label: "DOW JONES", value: "39,069.11", change: "-0.12%", positive: false },
+]
+
+const LATEST_NEWS: NewsArticle[] = [
+  {
+    id: "1",
+    ticker: "AAPL",
+    headline: "Apple Hits New All-Time High Ahead of Earnings Report",
+    source: "Reuters",
+    summary: "Apple shares surged to a record high as investors anticipate strong iPhone sales figures in the upcoming quarterly earnings report.",
+    timeAgo: "2h ago",
+    url: "#",
+  },
+  {
+    id: "2",
+    ticker: "NVDA",
+    headline: "NVIDIA's AI Chip Demand Remains Robust Despite Export Restrictions",
+    source: "Bloomberg",
+    summary: "NVIDIA continues to see strong demand for its H100 and upcoming Blackwell chips as enterprises accelerate AI infrastructure spending.",
+    timeAgo: "4h ago",
+    url: "#",
+  },
+  {
+    id: "3",
+    ticker: "TSLA",
+    headline: "Tesla Deliveries Beat Analyst Expectations for Third Straight Quarter",
+    source: "CNBC",
+    summary: "Tesla reported better-than-expected vehicle deliveries, easing concerns about demand slowdown in the EV market.",
+    timeAgo: "6h ago",
+    url: "#",
+  },
 ]
 
 const Page = () => {
