@@ -3,26 +3,11 @@
 import { useState } from "react"
 import Link from "next/link"
 import { Star, Trash2, TrendingUp, TrendingDown, Bell, Plus } from "lucide-react"
-
-interface WatchlistStock {
-  symbol: string
-  name: string
-  price: number
-  change: number
-  changePercent: number
-  marketCap: string
-  volume: string
-}
-
-const INITIAL_WATCHLIST: WatchlistStock[] = [
-  { symbol: "AAPL", name: "Apple Inc.", price: 213.49, change: 2.31, changePercent: 1.09, marketCap: "$3.28T", volume: "54.2M" },
-  { symbol: "NVDA", name: "NVIDIA Corporation", price: 131.38, change: -1.62, changePercent: -1.22, marketCap: "$3.21T", volume: "212.8M" },
-  { symbol: "TSLA", name: "Tesla, Inc.", price: 248.23, change: 5.74, changePercent: 2.37, marketCap: "$793.4B", volume: "88.1M" },
-  { symbol: "MSFT", name: "Microsoft Corporation", price: 415.72, change: 1.18, changePercent: 0.28, marketCap: "$3.09T", volume: "19.6M" },
-]
+import { DEFAULT_WATCHLIST } from "@/lib/data"
+import type { WatchlistStock } from "@/lib/types"
 
 const WatchlistPage = () => {
-  const [watchlist, setWatchlist] = useState<WatchlistStock[]>(INITIAL_WATCHLIST)
+  const [watchlist, setWatchlist] = useState<WatchlistStock[]>(DEFAULT_WATCHLIST)
 
   const removeStock = (symbol: string) => {
     setWatchlist((prev) => prev.filter((s) => s.symbol !== symbol))
