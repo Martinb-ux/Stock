@@ -1,36 +1,64 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Vertex — Stock Tracking Dashboard
+
+A real-time stock tracking web app built with **Next.js 16**, **TypeScript**, and **Tailwind CSS**. Track prices, monitor your watchlist, view sector performance, and stay on top of market news.
+
+## Features
+
+- **Market Overview** — Live-style scrolling ticker, S&P 500 / NASDAQ / Dow Jones index bar
+- **Trending Stocks** — Most active stocks with price, change %, and volume
+- **Top Gainers & Losers** — Daily winners and losers at a glance
+- **Sector Performance** — Visual bar chart breakdown across 8 market sectors
+- **Portfolio Summary** — Holdings tracker with allocation chart and total value
+- **Stock Detail Page** — Per-stock view with open/high/low, key stats, and company info
+- **Search** — Filter stocks by ticker or company name in real time
+- **Watchlist** — Track saved stocks in a sortable table with a price alerts panel
+- **Market News** — Latest headlines with source, summary, and time
+- **Loading Skeletons** — Smooth animated placeholders while content loads
+- **Custom 404 Page** — Styled not-found page matching the app theme
+
+## Tech Stack
+
+- [Next.js 16](https://nextjs.org) — App Router, server components, file-based routing
+- [TypeScript](https://www.typescriptlang.org) — Full type safety across components
+- [Tailwind CSS v4](https://tailwindcss.com) — Utility-first styling with custom design tokens
+- [shadcn/ui](https://ui.shadcn.com) — Accessible UI primitives
+- [Lucide React](https://lucide.dev) — Icon library
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) to view the app.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Project Structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+app/
+├── (root)/
+│   ├── page.tsx           # Homepage / dashboard
+│   ├── search/page.tsx    # Stock search
+│   ├── watchlist/page.tsx # Watchlist & alerts
+│   ├── stock/[symbol]/    # Stock detail page
+│   └── loading.tsx        # Route-level loading skeleton
+├── not-found.tsx          # Custom 404 page
+components/
+├── StockCard.tsx          # Stock price card
+├── StockSkeleton.tsx      # Loading skeleton
+├── GainersLosers.tsx      # Top gainers & losers panel
+├── SectorPerformance.tsx  # Sector breakdown chart
+├── PortfolioSummary.tsx   # Portfolio holdings & allocation
+├── NewsCard.tsx           # Market news card
+├── MarketTicker.tsx       # Scrolling price ticker
+├── Header.tsx             # Navigation header
+└── Footer.tsx             # Site footer
+lib/
+├── types.ts               # Shared TypeScript interfaces
+└── constants.ts           # Nav items
+```
 
-## Learn More
+## License
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+MIT
