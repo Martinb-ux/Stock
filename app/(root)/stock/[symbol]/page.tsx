@@ -1,77 +1,9 @@
 import { TrendingUp, TrendingDown, Star, ArrowLeft, Building2, Users, DollarSign } from "lucide-react"
 import Link from "next/link"
+import { STOCK_DETAILS } from "@/lib/data"
+import type { StockDetail } from "@/lib/types"
 
-const MOCK_DATA: Record<string, {
-  symbol: string
-  name: string
-  price: number
-  change: number
-  changePercent: number
-  open: number
-  high: number
-  low: number
-  volume: string
-  marketCap: string
-  peRatio: string
-  dividend: string
-  sector: string
-  employees: string
-  description: string
-}> = {
-  AAPL: {
-    symbol: "AAPL",
-    name: "Apple Inc.",
-    price: 213.49,
-    change: 2.31,
-    changePercent: 1.09,
-    open: 211.52,
-    high: 214.20,
-    low: 210.84,
-    volume: "54.2M",
-    marketCap: "$3.28T",
-    peRatio: "33.2",
-    dividend: "0.96%",
-    sector: "Technology",
-    employees: "161,000",
-    description: "Apple Inc. designs, manufactures, and markets smartphones, personal computers, tablets, wearables, and accessories worldwide.",
-  },
-  NVDA: {
-    symbol: "NVDA",
-    name: "NVIDIA Corporation",
-    price: 131.38,
-    change: -1.62,
-    changePercent: -1.22,
-    open: 133.10,
-    high: 133.85,
-    low: 130.52,
-    volume: "212.8M",
-    marketCap: "$3.21T",
-    peRatio: "68.4",
-    dividend: "0.03%",
-    sector: "Technology",
-    employees: "29,600",
-    description: "NVIDIA Corporation provides graphics, and compute and networking solutions in the United States, Taiwan, China, and internationally.",
-  },
-  TSLA: {
-    symbol: "TSLA",
-    name: "Tesla, Inc.",
-    price: 248.23,
-    change: 5.74,
-    changePercent: 2.37,
-    open: 243.10,
-    high: 249.80,
-    low: 242.55,
-    volume: "88.1M",
-    marketCap: "$793.4B",
-    peRatio: "79.1",
-    dividend: "—",
-    sector: "Consumer Cyclical",
-    employees: "140,473",
-    description: "Tesla, Inc. designs, develops, manufactures, leases, and sells electric vehicles, and energy generation and storage systems.",
-  },
-}
-
-const DEFAULT_STOCK = {
+const DEFAULT_STOCK: StockDetail = {
   symbol: "—",
   name: "Unknown Stock",
   price: 0,
@@ -95,7 +27,7 @@ interface PageProps {
 
 const StockDetailPage = async ({ params }: PageProps) => {
   const { symbol } = await params
-  const stock = MOCK_DATA[symbol.toUpperCase()] ?? { ...DEFAULT_STOCK, symbol: symbol.toUpperCase() }
+  const stock = STOCK_DETAILS[symbol.toUpperCase()] ?? { ...DEFAULT_STOCK, symbol: symbol.toUpperCase() }
   const isPositive = stock.change >= 0
 
   return (
