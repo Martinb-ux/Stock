@@ -3,26 +3,12 @@
 import { useState } from "react"
 import StockCard from "@/components/StockCard"
 import { Search } from "lucide-react"
-
-const MOCK_STOCKS = [
-  { symbol: "AAPL", name: "Apple Inc.", price: 213.49, change: 2.31, changePercent: 1.09, volume: "54.2M" },
-  { symbol: "NVDA", name: "NVIDIA Corporation", price: 131.38, change: -1.62, changePercent: -1.22, volume: "212.8M" },
-  { symbol: "TSLA", name: "Tesla, Inc.", price: 248.23, change: 5.74, changePercent: 2.37, volume: "88.1M" },
-  { symbol: "MSFT", name: "Microsoft Corporation", price: 415.72, change: 1.18, changePercent: 0.28, volume: "19.6M" },
-  { symbol: "AMZN", name: "Amazon.com, Inc.", price: 193.61, change: -0.89, changePercent: -0.46, volume: "31.4M" },
-  { symbol: "GOOGL", name: "Alphabet Inc.", price: 173.95, change: 3.02, changePercent: 1.77, volume: "22.7M" },
-  { symbol: "META", name: "Meta Platforms, Inc.", price: 511.84, change: 7.23, changePercent: 1.43, volume: "15.3M" },
-  { symbol: "NFLX", name: "Netflix, Inc.", price: 648.12, change: -4.11, changePercent: -0.63, volume: "4.1M" },
-  { symbol: "AMD", name: "Advanced Micro Devices", price: 155.62, change: 2.88, changePercent: 1.89, volume: "43.7M" },
-  { symbol: "INTC", name: "Intel Corporation", price: 31.14, change: -0.42, changePercent: -1.33, volume: "37.9M" },
-  { symbol: "CRM", name: "Salesforce, Inc.", price: 272.33, change: 1.55, changePercent: 0.57, volume: "5.2M" },
-  { symbol: "UBER", name: "Uber Technologies, Inc.", price: 71.48, change: 0.93, changePercent: 1.32, volume: "11.8M" },
-]
+import { ALL_STOCKS } from "@/lib/data"
 
 const SearchPage = () => {
   const [query, setQuery] = useState("")
 
-  const filtered = MOCK_STOCKS.filter(
+  const filtered = ALL_STOCKS.filter(
     (s) =>
       s.symbol.toLowerCase().includes(query.toLowerCase()) ||
       s.name.toLowerCase().includes(query.toLowerCase())
