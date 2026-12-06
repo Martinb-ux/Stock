@@ -1,21 +1,6 @@
 import Link from "next/link"
 import { TrendingUp, TrendingDown } from "lucide-react"
-
-const TOP_GAINERS = [
-  { symbol: "META", name: "Meta Platforms", price: 511.84, changePercent: 4.21 },
-  { symbol: "AMD", name: "Advanced Micro Devices", price: 155.62, changePercent: 3.15 },
-  { symbol: "TSLA", name: "Tesla, Inc.", price: 248.23, changePercent: 2.37 },
-  { symbol: "GOOGL", name: "Alphabet Inc.", price: 173.95, changePercent: 1.77 },
-  { symbol: "AAPL", name: "Apple Inc.", price: 213.49, changePercent: 1.09 },
-]
-
-const TOP_LOSERS = [
-  { symbol: "INTC", name: "Intel Corporation", price: 31.14, changePercent: -1.33 },
-  { symbol: "NVDA", name: "NVIDIA Corporation", price: 131.38, changePercent: -1.22 },
-  { symbol: "NFLX", name: "Netflix, Inc.", price: 648.12, changePercent: -0.63 },
-  { symbol: "AMZN", name: "Amazon.com, Inc.", price: 193.61, changePercent: -0.46 },
-  { symbol: "MSFT", name: "Microsoft Corporation", price: 415.72, changePercent: -0.28 },
-]
+import { TOP_GAINERS, TOP_LOSERS } from "@/lib/data"
 
 interface StockRowProps {
   symbol: string
