@@ -4,6 +4,7 @@ import SectorPerformance from "@/components/SectorPerformance"
 import GainersLosers from "@/components/GainersLosers"
 import PortfolioSummary from "@/components/PortfolioSummary"
 import CryptoWidget from "@/components/CryptoWidget"
+import EconomicCalendar from "@/components/EconomicCalendar"
 import { TrendingUp, BarChart2, Activity, Newspaper } from "lucide-react"
 import { TRENDING_STOCKS, MARKET_INDICES, LATEST_NEWS } from "@/lib/data"
 
@@ -64,6 +65,9 @@ const Page = () => {
           <PortfolioSummary />
           <CryptoWidget />
         </div>
+
+        {/* Economic Calendar */}
+        <EconomicCalendar />
 
         {/* News Section */}
         <div>
