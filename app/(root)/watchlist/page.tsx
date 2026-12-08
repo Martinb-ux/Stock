@@ -1,13 +1,13 @@
 "use client"
 
-import { useState } from "react"
 import Link from "next/link"
 import { Star, Trash2, TrendingUp, TrendingDown, Bell, Plus } from "lucide-react"
 import { DEFAULT_WATCHLIST } from "@/lib/data"
 import type { WatchlistStock } from "@/lib/types"
+import { useLocalStorage } from "@/lib/hooks"
 
 const WatchlistPage = () => {
-  const [watchlist, setWatchlist] = useState<WatchlistStock[]>(DEFAULT_WATCHLIST)
+  const [watchlist, setWatchlist] = useLocalStorage<WatchlistStock[]>("vertex-watchlist", DEFAULT_WATCHLIST)
 
   const removeStock = (symbol: string) => {
     setWatchlist((prev) => prev.filter((s) => s.symbol !== symbol))
