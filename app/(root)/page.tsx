@@ -6,6 +6,7 @@ import PortfolioSummary from "@/components/PortfolioSummary"
 import CryptoWidget from "@/components/CryptoWidget"
 import EconomicCalendar from "@/components/EconomicCalendar"
 import HeatMap from "@/components/HeatMap"
+import FearGreedIndex from "@/components/FearGreedIndex"
 import { TrendingUp, BarChart2, Activity, Newspaper } from "lucide-react"
 import { TRENDING_STOCKS, MARKET_INDICES, LATEST_NEWS } from "@/lib/data"
 
@@ -67,11 +68,16 @@ const Page = () => {
           <CryptoWidget />
         </div>
 
-        {/* Heatmap + Economic Calendar */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <HeatMap />
-          <EconomicCalendar />
+        {/* Heatmap + Economic Calendar + Fear & Greed */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div className="lg:col-span-2">
+            <HeatMap />
+          </div>
+          <div className="flex flex-col gap-6">
+            <FearGreedIndex />
+          </div>
         </div>
+        <EconomicCalendar />
 
         {/* News Section */}
         <div>
