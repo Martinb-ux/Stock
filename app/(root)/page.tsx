@@ -3,6 +3,7 @@ import NewsCard from "@/components/NewsCard"
 import SectorPerformance from "@/components/SectorPerformance"
 import GainersLosers from "@/components/GainersLosers"
 import PortfolioSummary from "@/components/PortfolioSummary"
+import CryptoWidget from "@/components/CryptoWidget"
 import { TrendingUp, BarChart2, Activity, Newspaper } from "lucide-react"
 import { TRENDING_STOCKS, MARKET_INDICES, LATEST_NEWS } from "@/lib/data"
 
@@ -57,10 +58,11 @@ const Page = () => {
         {/* Gainers & Losers */}
         <GainersLosers />
 
-        {/* Sector Performance + Portfolio */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        {/* Sector Performance + Portfolio + Crypto */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <SectorPerformance />
           <PortfolioSummary />
+          <CryptoWidget />
         </div>
 
         {/* News Section */}
