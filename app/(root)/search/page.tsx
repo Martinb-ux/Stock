@@ -4,14 +4,16 @@ import { useState } from "react"
 import StockCard from "@/components/StockCard"
 import { Search } from "lucide-react"
 import { ALL_STOCKS } from "@/lib/data"
+import { useDebounce } from "@/lib/hooks"
 
 const SearchPage = () => {
   const [query, setQuery] = useState("")
+  const debouncedQuery = useDebounce(query, 200)
 
   const filtered = ALL_STOCKS.filter(
     (s) =>
-      s.symbol.toLowerCase().includes(query.toLowerCase()) ||
-      s.name.toLowerCase().includes(query.toLowerCase())
+      s.symbol.toLowerCase().includes(debouncedQuery.toLowerCase()) ||
+      s.name.toLowerCase().includes(debouncedQuery.toLowerCase())
   )
 
   return (
