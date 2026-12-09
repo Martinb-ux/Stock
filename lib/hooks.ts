@@ -91,3 +91,30 @@ export function useCounter(initial = 0, step = 1) {
   const reset = useCallback(() => setCount(initial), [initial])
   return { count, increment, decrement, reset }
 }
+
+export function useSortable<T>(items: T[], defaultKey: keyof T) {
+  const [sortKey, setSortKey] = useState<keyof T>(defaultKey)
+  const [direction, setDirection] = useState<"asc" | "desc">("desc")
+
+  const sort = useCallback((key: keyof T) => {
+    if (key === sortKey) {
+      setDirection((d) => (d === "asc" ? "desc" : "asc"))
+    } else {
+      setSortKey(key)
+      setDirection("desc")
+    }
+  }, [sortKey])
+
+  const sorted = [...items].sort((a, b) => {
+    const aVal = a[sortKey]
+    const bVal = b[sortKey]
+    if (typeof aVal === "number" && typeof bVal === "number") {
+      return direction === "asc" ? aVal - bVal : bVal - aVal
+    }
+    return direction === "asc"
+      ? String(aVal).localeCompare(String(bVal))
+      : String(bVal).localeCompare(String(aVal))
+  })
+
+  return { sorted, sortKey, direction, sort }
+}
