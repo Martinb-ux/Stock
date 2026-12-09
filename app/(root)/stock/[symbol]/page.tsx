@@ -2,6 +2,8 @@ import { TrendingUp, TrendingDown, Star, ArrowLeft, Building2, Users, DollarSign
 import Link from "next/link"
 import { STOCK_DETAILS } from "@/lib/data"
 import type { StockDetail } from "@/lib/types"
+import Badge from "@/components/Badge"
+import ChangeIndicator from "@/components/ChangeIndicator"
 
 const DEFAULT_STOCK: StockDetail = {
   symbol: "—",
@@ -44,7 +46,7 @@ const StockDetailPage = async ({ params }: PageProps) => {
             <span className="text-sm font-mono font-semibold text-yellow-400 bg-yellow-400/10 px-2 py-0.5 rounded">
               {stock.symbol}
             </span>
-            <span className="text-sm text-gray-500">{stock.sector}</span>
+            <Badge label={stock.sector} variant="info" />
           </div>
           <h1 className="text-2xl md:text-3xl font-bold text-gray-100">{stock.name}</h1>
         </div>
@@ -58,10 +60,7 @@ const StockDetailPage = async ({ params }: PageProps) => {
       <div className="bg-gray-800 border border-gray-600 rounded-xl p-6">
         <div className="flex flex-wrap items-end gap-4">
           <span className="text-4xl md:text-5xl font-bold text-gray-100">${stock.price.toFixed(2)}</span>
-          <div className={`flex items-center gap-1.5 text-lg font-semibold ${isPositive ? "text-teal-400" : "text-red-500"}`}>
-            {isPositive ? <TrendingUp className="h-5 w-5" /> : <TrendingDown className="h-5 w-5" />}
-            {isPositive ? "+" : ""}{stock.change.toFixed(2)} ({isPositive ? "+" : ""}{stock.changePercent.toFixed(2)}%)
-          </div>
+          <ChangeIndicator change={stock.change} changePercent={stock.changePercent} size="lg" />
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-6 pt-6 border-t border-gray-600">
