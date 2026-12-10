@@ -1,5 +1,6 @@
 import Link from "next/link"
-import { TrendingUp, TrendingDown, ArrowLeft } from "lucide-react"
+import { TrendingUp, TrendingDown, ArrowLeft, BarChart2, Activity } from "lucide-react"
+import StatCard from "@/components/StatCard"
 
 const ALL_GAINERS = [
   { symbol: "META", name: "Meta Platforms, Inc.", price: 511.84, change: 20.65, changePercent: 4.21, volume: "15.3M", marketCap: "$1.30T" },
@@ -70,6 +71,12 @@ const MoversPage = () => {
       <div>
         <h1 className="text-3xl font-bold text-gray-100">Market Movers</h1>
         <p className="text-gray-500 mt-1">Top gainers and losers for today</p>
+      </div>
+
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <StatCard label="Advancing" value="284" subValue="+12 from yesterday" icon={TrendingUp} positive={true} />
+        <StatCard label="Declining" value="218" subValue="-8 from yesterday" icon={TrendingDown} positive={false} />
+        <StatCard label="Unchanged" value="43" subValue="Flat on the day" icon={Activity} />
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
