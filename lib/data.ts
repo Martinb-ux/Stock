@@ -100,6 +100,8 @@ export const STOCK_DETAILS: Record<string, StockDetail> = {
     sector: "Technology",
     employees: "161,000",
     description: "Apple Inc. designs, manufactures, and markets smartphones, personal computers, tablets, wearables, and accessories worldwide.",
+    weekLow52: 164.08,
+    weekHigh52: 237.49,
   },
   NVDA: {
     symbol: "NVDA",
@@ -117,6 +119,8 @@ export const STOCK_DETAILS: Record<string, StockDetail> = {
     sector: "Technology",
     employees: "29,600",
     description: "NVIDIA Corporation provides graphics, and compute and networking solutions in the United States, Taiwan, China, and internationally.",
+    weekLow52: 47.32,
+    weekHigh52: 149.77,
   },
   TSLA: {
     symbol: "TSLA",
@@ -134,6 +138,8 @@ export const STOCK_DETAILS: Record<string, StockDetail> = {
     sector: "Consumer Cyclical",
     employees: "140,473",
     description: "Tesla, Inc. designs, develops, manufactures, leases, and sells electric vehicles, and energy generation and storage systems.",
+    weekLow52: 138.80,
+    weekHigh52: 271.00,
   },
   MSFT: {
     symbol: "MSFT",
