@@ -17,6 +17,8 @@ export interface StockDetail extends Stock {
   sector: string
   employees: string
   description: string
+  weekLow52?: number
+  weekHigh52?: number
 }
 
 export interface WatchlistStock extends Stock {
