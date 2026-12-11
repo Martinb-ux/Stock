@@ -4,6 +4,7 @@ import { STOCK_DETAILS } from "@/lib/data"
 import type { StockDetail } from "@/lib/types"
 import Badge from "@/components/Badge"
 import ChangeIndicator from "@/components/ChangeIndicator"
+import WeekRange from "@/components/WeekRange"
 
 const DEFAULT_STOCK: StockDetail = {
   symbol: "—",
@@ -113,6 +114,10 @@ const StockDetailPage = async ({ params }: PageProps) => {
           </div>
         </div>
       </div>
+
+      {stock.weekLow52 && stock.weekHigh52 && (
+        <WeekRange low={stock.weekLow52} high={stock.weekHigh52} current={stock.price} />
+      )}
     </div>
   )
 }
